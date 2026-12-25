@@ -16,6 +16,7 @@ import {
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
+  projectMatchesSkill,
 } from '../data/portfolioData';
 
 interface InteractiveResumeProps {
@@ -52,14 +53,8 @@ export const InteractiveResume: React.FC<InteractiveResumeProps> = ({
     }
   };
 
-  const countMatchingProjects = (skill: string) => {
-    const norm = skill.toLowerCase();
-    return PROJECTS.filter((p) =>
-      p.technologies.some(
-        (t) => t.toLowerCase().includes(norm) || norm.includes(t.toLowerCase())
-      )
-    ).length;
-  };
+  const countMatchingProjects = (skill: string) =>
+    PROJECTS.filter((p) => projectMatchesSkill(p, skill)).length;
 
   return (
     <section id="resume" className="relative py-24 sm:py-28">
