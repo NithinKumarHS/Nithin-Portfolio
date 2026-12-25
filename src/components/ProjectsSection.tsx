@@ -10,7 +10,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { PROJECTS, ProjectItem } from '../data/portfolioData';
+import { PROJECTS, ProjectItem, projectMatchesSkill } from '../data/portfolioData';
 import { SpotlightCard } from './SpotlightCard';
 
 interface ProjectsSectionProps {
@@ -218,13 +218,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     filter === 'All' ? true : p.category === filter
   );
 
-  const matchesSkill = (project: ProjectItem) => {
-    if (!selectedSkill) return false;
-    const norm = selectedSkill.toLowerCase();
-    return project.technologies.some(
-      (t) => t.toLowerCase().includes(norm) || norm.includes(t.toLowerCase())
-    );
-  };
+  const matchesSkill = (project: ProjectItem) =>
+    selectedSkill ? projectMatchesSkill(project, selectedSkill) : false;
 
   return (
     <section id="projects" className="relative py-24 sm:py-28">

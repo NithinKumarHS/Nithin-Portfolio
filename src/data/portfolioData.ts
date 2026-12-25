@@ -283,6 +283,7 @@ export const PROJECTS: ProjectItem[] = [
       'Python',
       'FastAPI',
       'React.js',
+      'HTML/CSS',
       'NVD API',
       'LLM',
       'REST APIs',
@@ -315,7 +316,7 @@ export const PROJECTS: ProjectItem[] = [
       'Deployed a live interactive preview hosted on Render for end-to-end walkthroughs.',
       'Delivered role-based dashboards covering ride coordination, rewards, payments, and profiles.',
     ],
-    technologies: ['React.js', 'Node.js', 'MongoDB', 'Render', 'REST APIs'],
+    technologies: ['React.js', 'HTML/CSS', 'Node.js', 'MongoDB', 'Render', 'REST APIs'],
     image: './GoTogether.jpg',
     githubUrl: 'https://github.com/NithinKumarHS/GoTogether',
     liveUrl: 'https://frontend-gotogether.onrender.com/',
@@ -482,6 +483,11 @@ export const CERTIFICATIONS: CertificationItem[] = [
     tag: 'Full-Stack',
   },
 ];
+
+export const projectMatchesSkill = (project: ProjectItem, skill: string): boolean => {
+  const target = skill.trim().toLowerCase();
+  return project.technologies.some((tech) => tech.trim().toLowerCase() === target);
+};
 
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
